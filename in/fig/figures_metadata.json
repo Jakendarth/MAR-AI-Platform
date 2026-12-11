@@ -1,0 +1,150 @@
+{
+  "8.png": {
+    "path_to_fig": "in/fig/8.png",
+    "description": "Radar screenshot showing the converging courses of the Scot Carrier and Karin Høj prior to collision."
+  },
+  "9.png": {
+    "path_to_fig": "in/fig/9.png",
+    "description": "ECDIS chart showing the collision between the Scot Carrier and Karin Høj, with the Scot Carrier's course and speed displayed on the right side."
+  },
+  "14.jpg": {
+    "path_to_fig": "in/fig/14.jpg",
+    "description": "A Photograph showing the partially submerged and damaged hull of the Scot Carrier, a General cargo vessel, with visible damage to the bow and stern, and a light source illuminating the scene."
+  },
+  "28.jpg": {
+    "path_to_fig": "in/fig/28.jpg",
+    "description": "Photograph of the bridge navigational watch alarm system (BNWAS) control panel aboard Karin Høj."
+  },
+  "29.png": {
+    "path_to_fig": "in/fig/29.png",
+    "description": "A photograph of a control panel from the Scot Carrier, showing various gauges, buttons, and levers, with no visible vessel in the image."
+  },
+  "15.png": {
+    "path_to_fig": "in/fig/15.png",
+    "description": "Diagram showing the profile and top view of the Karin Høj after the capsize, highlighting the accommodation and master's cabin."
+  },
+  "17.jpg": {
+    "path_to_fig": "in/fig/17.jpg",
+    "description": "A photograph showing the side of the Scot Carrier with a visible scrape or dent on its hull, indicating a collision."
+  },
+  "16.jpg": {
+    "path_to_fig": "in/fig/16.jpg",
+    "description": "Photograph showing the bow of the Scot Carrier with visible damage and the name \"SCOT CARRIER\" on the hull."
+  },
+  "12.png": {
+    "path_to_fig": "in/fig/12.png",
+    "description": "AIS track plot showing the converging courses of Scot Carrier and Karin Høj prior to collision."
+  },
+  "13.png": {
+    "path_to_fig": "in/fig/13.png",
+    "description": "AIS track plot showing the converging courses of Scot Carrier and Karin Høj prior to collision."
+  },
+  "11.jpg": {
+    "path_to_fig": "in/fig/11.jpg",
+    "description": "Radar screenshot showing the radar display of the Scot Carrier and Karin Høj, with the Scot Carrier's radar echo visible in the center and the Karin Høj's radar echo in the bottom left."
+  },
+  "10.jpg": {
+    "path_to_fig": "in/fig/10.jpg",
+    "description": "Radar screenshot showing the collision between the Scot Carrier and the Karin Høj, with the Scot Carrier's radar display indicating the vessel's position and course, and the Karin Høj's radar display showing its position and course."
+  },
+  "21.jpg": {
+    "path_to_fig": "in/fig/21.jpg",
+    "description": "A Table showing the course, error, wind, visibility, barometer, air temperature, sea temperature, log, and other details of the collision between Scot Carrier and Karin Høj."
+  },
+  "35.png": {
+    "path_to_fig": "in/fig/35.png",
+    "description": "Diagram showing the collision between Scot Carrier and Karin Høj, with Scot Carrier's bow (a) and stern (b) visible, and Karin Høj's bow (c) and stern (d) visible, and the collision point (e) indicated."
+  },
+  "20.png": {
+    "path_to_fig": "in/fig/20.png",
+    "description": "Table showing the watchkeeping and non-watchkeeping duty schedules for various positions on the Scot Carrier vessel."
+  },
+  "34.png": {
+    "path_to_fig": "in/fig/34.png",
+    "description": "A Diagram showing the deck plan of the Scot Carrier, a General cargo vessel, UK flag, carrying Timber, 8 crew, on its voyage from Salacriya, Latvia to Montrose, Scotland."
+  },
+  "36.jpg": {
+    "path_to_fig": "in/fig/36.jpg",
+    "description": "Diagram showing the collision between the Scot Carrier and the Karin Høj, with the Scot Carrier's bow visible and the Karin Høj's stern visible, both vessels' hulls intersecting at a point 2.1 meters above the waterline."
+  },
+  "22.jpg": {
+    "path_to_fig": "in/fig/22.jpg",
+    "description": "A Table showing the course, error, wind, sea, sky, barometer, air temperature, sea temperature, and log speed of the Scot Carrier during its voyage from Salacriya, Latvia to Montrose, Scotland."
+  },
+  "23.png": {
+    "path_to_fig": "in/fig/23.png",
+    "description": "Table showing the planned working hours for different positions on the vessel M/S Karin Høj, including the watchkeeping duties and the total daily hours of rest."
+  },
+  "33.jpg": {
+    "path_to_fig": "in/fig/33.jpg",
+    "description": "Photograph showing the damaged bow of the Scot Carrier, with visible rust and damage to the hull, indicating a collision."
+  },
+  "27.jpg": {
+    "path_to_fig": "in/fig/27.jpg",
+    "description": "Photograph of the control panel of the Scot Carrier showing various switches and labels in Danish, including 'Lanterne Tavle' and 'stop alarm'."
+  },
+  "26.png": {
+    "path_to_fig": "in/fig/26.png",
+    "description": "Photograph showing the interior of the Scot Carrier, a General cargo vessel, with various navigational equipment and control panels visible."
+  },
+  "32.jpg": {
+    "path_to_fig": "in/fig/32.jpg",
+    "description": "A Photograph showing the collision between the Scot Carrier and the Karin Høj, with the Scot Carrier's bow visible in the water and the Karin Høj's stern partially submerged."
+  },
+  "18.png": {
+    "path_to_fig": "in/fig/18.png",
+    "description": "A radar screenshot showing the collision between the Scot Carrier and Karin Høj, with the Scot Carrier in the west part of the Baltic Sea and the Karin Høj in the precautionary area."
+  },
+  "30.png": {
+    "path_to_fig": "in/fig/30.png",
+    "description": "A Diagram showing the collision between the Scot Carrier and the Karin Høj, with the Scot Carrier's bow visible in the upper section and the Karin Høj's stern visible in the lower section."
+  },
+  "24.png": {
+    "path_to_fig": "in/fig/24.png",
+    "description": "Diagram showing the bridge arrangement of Karin Høj, including access from the main deck."
+  },
+  "31.jpg": {
+    "path_to_fig": "in/fig/31.jpg",
+    "description": "A Photograph showing the damaged bow of the Scot Carrier, with visible rust and paint peeling, and the bow of the Karin Høj, which is blue and partially obscured by the Scot Carrier's bow."
+  },
+  "25.jpg": {
+    "path_to_fig": "in/fig/25.jpg",
+    "description": "Photograph of the bridge of the Scot Carrier showing the navigation bridge with various control panels, navigation equipment, and a steering wheel."
+  },
+  "19.jpg": {
+    "path_to_fig": "in/fig/19.jpg",
+    "description": "Photograph showing the damaged stern of the Scot Carrier, with significant paint loss and structural damage."
+  },
+  "4.jpg": {
+    "path_to_fig": "in/fig/4.jpg",
+    "description": "A radar screenshot showing a split hopper barge vessel, Karin Høj, sailing in the open sea."
+  },
+  "5.jpg": {
+    "path_to_fig": "in/fig/5.jpg",
+    "description": "Photograph of the bridge of the Scot Carrier showing the navigation bridge with two operator stations, multiple screens, and a view of the harbor."
+  },
+  "7.jpg": {
+    "path_to_fig": "in/fig/7.jpg",
+    "description": "Radar screenshot showing the collision between the Scot Carrier and Karin Høj, with the Scot Carrier's radar display showing the approaching Karin Høj and the Scot Carrier's course and speed."
+  },
+  "6.jpg": {
+    "path_to_fig": "in/fig/6.jpg",
+    "description": "ECDIS chart showing the collision course of Scot Carrier and Karin Høj, with the Scot Carrier's course marked in red and the Karin Høj's course marked in black."
+  },
+  "2.jpg": {
+    "path_to_fig": "in/fig/2.jpg",
+    "description": "Photograph of Karin Høj, a Danish split hopper barge, underway at sea."
+  },
+  "3.png": {
+    "path_to_fig": "in/fig/3.png",
+    "description": "ECDIS chart showing the collision course between Scot Carrier and Karin Høj, with Scot Carrier's course marked in black and Karin Høj's course marked in red."
+  },
+  "1.jpg": {
+    "path_to_fig": "in/fig/1.jpg",
+    "description": "A Photograph showing the General cargo vessel Scot Carrier, carrying Timber, sailing from Salacriya, Latvia to Montrose, Scotland, with the vessel's name and logo clearly visible on its side."
+  },
+  "0.jpg": {
+    "path_to_fig": "in/fig/0.jpg",
+    "description": "Photograph showing the partially submerged, upturned hull of Karin Høj, a Danish split hopper barge, following its capsize."
+  }
+}

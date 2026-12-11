@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Investigation guide · MAR(AI)</title>
+<script>
+const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+let themeChoice;
+try { themeChoice = localStorage.getItem('marai-wiki-theme'); } catch {}
+function applyTheme() {
+  const dark = themeChoice === 'dark' || (themeChoice !== 'light' && systemTheme.matches);
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  const toggle = document.getElementById('theme-toggle');
+  if (toggle) {
+    toggle.setAttribute('aria-checked', String(dark));
+    toggle.title = dark ? 'Switch to light theme' : 'Switch to dark theme';
+  }
+}
+applyTheme();
+</script>
+<style>
+:root {
+  color-scheme: light;
+  --canvas: #e7eff2; --paper: #fff; --ink: #223946; --link: #006773;
+  --rail: #183044; --brand: #204559; --selected: #2b5063;
+  --line: #cbdadd; --heading: #173c50; --code: #eaf3f4;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #0c1822; --paper: #142632; --ink: #e1eaef; --link: #83d9dc;
+  --rail: #0e202e; --brand: #183649; --selected: #294a5d;
+  --line: #3a5261; --heading: #ecf8fa; --code: #223b48;
+}
+#theme-toggle {
+  position: relative; display: inline-flex; align-items: center; justify-content: space-around;
+  width: 66px; height: 34px; padding: 2px; border: 1px solid #85b6bf; border-radius: 20px;
+  background: #193444; color: #d3edf0; cursor: pointer;
+}
+#theme-toggle::before {
+  content: ""; position: absolute; left: 3px; width: 26px; height: 26px;
+  border-radius: 50%; background: #e8f7f5; transition: transform .18s ease;
+}
+#theme-toggle[aria-checked="true"]::before { transform: translateX(32px) }
+#theme-toggle svg { position: relative; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round }
+#theme-toggle[aria-checked="false"] .sun, #theme-toggle[aria-checked="true"] .moon { color: #154654 }
+@media (prefers-reduced-motion: reduce) { #theme-toggle::before { transition: none } }
+:focus-visible { outline: 3px solid #c78026; outline-offset: 2px }
+
+* { box-sizing: border-box }
+body { margin: 0; background: var(--canvas); color: var(--ink); font: 16px/1.65 "Source Sans 3", system-ui, sans-serif }
+a { color: var(--link); text-underline-offset: .18em }
+aside { position: fixed; inset: 0 auto 0 0; width: 280px; overflow: auto; background: var(--rail); color: white }
+.brand { display: grid; justify-items: center; padding: 1.4rem; background: var(--brand); gap: .6rem }
+.brand a { color: white; text-decoration: none; font-weight: 700 }
+.brand img { display: block; width: 82px; height: 82px; object-fit: contain; margin: auto auto .5rem; background: #f3fbfb; border: 2px solid #96ced2; padding: 3px; border-radius: 50% }
+input { width: 100%; padding: .65rem .9rem; border: 1px solid #b2c8ca; border-radius: 5px; font: inherit }
+nav { padding: 1rem 0 }
+nav strong { display: block; margin: 1rem 1.4rem .3rem; color: #9edcd5; font-size: .82rem; letter-spacing: .06em; text-transform: uppercase }
+nav a { display: block; color: #edf6f5; text-decoration: none; padding: .42rem 1.4rem }
+nav a:hover, nav a[aria-current] { background: var(--selected); box-shadow: inset 3px 0 #83d6c9 }
+main { margin-left: 280px; background: var(--paper); max-width: 860px; min-height: 100vh; padding: 1.4rem clamp(1.4rem,4vw,4rem) 3rem }
+.crumb,footer { display: flex; gap: .8rem; align-items: baseline; flex-wrap: wrap; font-size: .9rem; padding: .75rem 0; border-bottom: 1px solid var(--line) }
+h1,h2 { font-family: Georgia, serif; color: var(--heading); line-height: 1.2 }
+h1 { font-size: clamp(2rem,4vw,2.8rem) } h2 { margin-top: 2rem }
+dl dt { margin-top: 1rem; font-weight: 700 } dd { margin: .15rem 0 }
+footer { margin-top: 2rem; justify-content: space-between; border: 0; border-top: 1px solid var(--line) }
+code { background: var(--code); padding: .12em .25em } [hidden] { display: none !important }
+#menu { display: none }
+@media(max-width:740px) { aside { position: static; width: auto } .brand { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; padding:.75rem 1rem } .brand img { width:34px;height:34px;display:inline;vertical-align:middle;margin:0 .4rem 0 0 } #menu { display:inline-block; color:white;background:transparent;border:1px solid #99bbb9;border-radius:4px;padding:.4rem .7rem } nav { display:none } aside.open nav { display:block } main { margin:0;min-height:75vh } }
+</style></head><body>
+<aside><div class="brand"><a href="#overview"><img src="../assets/media/mar_ai_logo.png" alt="">MAR(AI) documentation</a><button id="menu" aria-expanded="false" aria-controls="topics">Contents</button><input id="query" type="search" aria-label="Search documentation" placeholder="Search documentation">
+<button type="button" id="theme-toggle" role="switch" aria-label="Dark theme" aria-checked="false">
+  <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>
+  <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 0 1 10 4a9 9 0 1 0 10 10Z"/></svg>
+</button></div>
+<nav id="topics" aria-label="Documentation">
+<a href="#overview">Overview</a>
+<a href="#chat">Chat and evidence</a>
+<a href="#report">Investigation report</a>
+<a href="#replay">Replay and case study</a>
+<a href="#technical">Technical reference</a>
+<strong>Application</strong><a href="/">MAR(AI) home</a><a href="/chat">Open Chat</a><a href="/report">Run Investigation</a></nav></aside>
+<main><div class="crumb"><a href="#overview">Documentation</a><span aria-hidden="true">/</span><span id="current">Overview</span></div>
+
+<section id="overview">
+<h1>MAR(AI) demo guide</h1>
+<p>MAR(AI) is a maritime investigation research demo. It brings a searchable evidence index, an Ollama-backed chatbot, and a report workflow together around the Scot Carrier and Karin Høj case.</p>
+<dl>
+<dt><a href="#chat">Chat and evidence</a></dt><dd>Ask a maritime question and inspect the passages returned by the case index.</dd>
+<dt><a href="#report">Investigation report</a></dt><dd>Generate a Markdown and PDF report from the saved replay logs and indexed evidence.</dd>
+<dt><a href="#replay">Replay and case study</a></dt><dd>Compare modeled vessel motion with testimony and case documents.</dd>
+<dt><a href="#technical">Technical reference</a></dt><dd>Find the code and data behind each part of the demo.</dd>
+</dl>
+</section>
+
+<section id="chat">
+<h1>Chat and evidence</h1>
+<p>Open <a href="/chat">Chat</a> and type a maritime question. Enable <strong>Use database</strong> to add evidence drawn from the bundled Chroma index. The index contains document passages, time-tagged testimony, replay narrations, and figure captions.</p>
+<p>Try “What evidence describes the final approach of Scot Carrier and Karin Høj?” Expand <strong>Retrieved passages</strong> to inspect the text behind the reply. A request for video can surface the bundled replay clip.</p>
+<p>The query is embedded by Ollama. The retriever ranks nearby passages, applies a similarity threshold, and balances relevance with coverage across collections. When a matching replay identifies vessel roles, a second query can look for relevant COLREG passages. The chatbot streams its answer through Ollama.</p>
+</section>
+
+<section id="report">
+<h1>Investigation report</h1>
+<p>Open <a href="/report">Run Investigation</a> from the home page. The view tracks section drafting, figure placement, and PDF rendering. When the report is ready, use <strong>Download PDF</strong>. The generated files are also available as <code>out/final_report.md</code> and <code>out/final_report.pdf</code>.</p>
+<p>The workflow reads the saved CSV logs, builds a timeline from paired observations, and retrieves evidence for each section. Section prompts draw on earlier drafts where relevant. The workflow adds supported figures and can extract a still from the replay clip. WeasyPrint renders the final PDF.</p>
+<p>Check consequential claims against the cited passages and figures. A model output should distinguish observed facts, replay results, and unresolved details.</p>
+</section>
+
+<section id="replay">
+<h1>Replay and case study</h1>
+<p>The demo ships with two saved vessel logs and a replay MP4. The report pairs rows with identical timestamps, identifies the final approach, and includes the first timestamp at which both logs flag modeled hull contact, when present.</p>
+<p>For each selected pair, the report shows heading, speed, and separation. Separation uses the Euclidean distance between the vessels’ logged local positions. The timestamps and values describe the modelled reconstruction. Compare them with testimony and source documents before drawing conclusions about the actual encounter.</p>
+</section>
+
+<section id="technical">
+<h1>Technical reference</h1>
+<dl>
+<dt><code>src/pipelines/chatbot.py</code></dt><dd>Registers the chat page, streams answers, and displays retrieved passages and case media.</dd>
+<dt><code>src/pipelines/help.py</code></dt><dd>Serves this guide and the MAR(AI) logo.</dd>
+<dt><code>src/pipelines/report_from_logs.py</code></dt><dd>Builds the replay timeline, runs the investigation, places figures, and renders the report.</dd>
+<dt><code>src/modules/demo_assets.py</code></dt><dd>Loads the report template and figure metadata.</dd>
+<dt><code>src/modules/evidence_retriever.py</code></dt><dd>Opens the Chroma index, embeds queries, and selects evidence.</dd>
+<dt><code>src/modules/report_evidence.py</code></dt><dd>Chooses section-specific searches and resolves matching figure paths.</dd>
+<dt><code>src/modules/report_sections.py</code></dt><dd>Defines the section graph and supplies context to the Ollama writers.</dd>
+</dl>
+<p>Chat and report drafting use <code>llama3.1:8b</code>. Retrieval uses <code>qwen3-embedding</code> with 4,096-dimensional embeddings. The demo reads the bundled index under <code>assets/conf/</code> and saved inputs under <code>replay/</code>.</p>
+</section>
+<footer aria-label="Chapter navigation"><a id="prev"></a><a id="next"></a></footer></main>
+<script>
+applyTheme();
+systemTheme.addEventListener('change', applyTheme);
+document.getElementById('theme-toggle').addEventListener('click', () => {
+  themeChoice = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('marai-wiki-theme', themeChoice); } catch {}
+  applyTheme();
+});
+const chapters = [...document.querySelectorAll('main section:not(#results)')];
+const links = [...document.querySelectorAll('nav a[href^="#"]')];
+const query = document.querySelector('#query');
+const menu = document.querySelector('#menu');
+function toggleMenu(open) {
+  document.querySelector('aside').classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', String(open));
+}
+function paginate(id, chapter, prefix) {
+  const link = document.getElementById(id);
+  link.hidden = !chapter;
+  if (chapter) {
+    link.href = '#' + chapter.id;
+    link.textContent = prefix + links[chapters.indexOf(chapter)].textContent;
+  }
+}
+function render() {
+  const active = chapters.find(section => '#' + section.id === location.hash) || chapters[0];
+  const term = query.value.trim().toLowerCase();
+  chapters.forEach(section => { section.hidden = Boolean(term) || section !== active; });
+  links.forEach(link => {
+    if (!term && link.hash === '#' + active.id) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+  document.querySelector('#results').hidden = !term;
+  if (term) {
+    const matches = links.slice(1).filter(link => document.querySelector(link.hash).textContent.toLowerCase().includes(term));
+    document.querySelector('#count').textContent = matches.length ? matches.length + (matches.length === 1 ? ' topic found' : ' topics found') : 'No topics found. Try a vessel action, document type or simulator term.';
+    document.querySelector('#matches').replaceChildren(...matches.map(link => {
+      const row = document.createElement('li');
+      row.append(link.cloneNode(true));
+      return row;
+    }));
+  }
+  const i = chapters.indexOf(active);
+  const title = term ? 'Search results' : links[i].textContent;
+  document.querySelector('#current').textContent = title;
+  document.title = title + ' · MAR(AI) documentation';
+  paginate('prev', !term && chapters[i-1], '← ');
+  paginate('next', !term && chapters[i+1], 'Next · ');
+}
+function navigate() {
+  query.value = '';
+  toggleMenu(false);
+  render();
+  window.scrollTo(0, 0);
+}
+menu.addEventListener('click', () => toggleMenu(menu.getAttribute('aria-expanded') !== 'true'));
+query.addEventListener('input', render);
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (link && link.hash === location.hash) navigate();
+});
+window.addEventListener('hashchange', navigate);
+render();
+</script></body></html>

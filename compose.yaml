@@ -1,0 +1,40 @@
+name: marai-demo
+
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      OLLAMA_HOST: ${OLLAMA_HOST:-http://ollama:11434}
+    volumes:
+      - ./out:/app/out
+    depends_on:
+      models:
+        condition: service_completed_successfully
+
+  ollama:
+    image: ${OLLAMA_IMAGE:-ollama/ollama:latest}
+    volumes:
+      - ollama-models:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+
+  models:
+    image: ${OLLAMA_IMAGE:-ollama/ollama:latest}
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        ollama show llama3.1:8b >/dev/null 2>&1 || ollama pull llama3.1:8b
+        ollama show qwen3-embedding >/dev/null 2>&1 || ollama pull qwen3-embedding
+    depends_on:
+      ollama:
+        condition: service_healthy
+
+volumes:
+  ollama-models:

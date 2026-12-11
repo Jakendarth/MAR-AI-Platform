@@ -1,0 +1,5 @@
+.git
+.nicegui
+.venv
+**/__pycache__
+out
