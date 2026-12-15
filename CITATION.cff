@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this software in your research, please cite it using the metadata below."
+type: software
+
+title: "MAR(AI): A Platform for Accountable and Explainable Maritime AI Operations"
+
+authors:
+  - family-names: Kougiatsos
+    given-names: Nikos
+    affiliation: "Delft University of Technology (TU Delft), Department of Maritime and Transport Technology"
+
+repository-code: "https://github.com/Jakendarth/MAR-AI-Platform"
+
+abstract: >-
+  MAR(AI) is a research software platform for post-operation
+  explainability and accountability in maritime operations.
+  It integrates locally deployed large language models,
+  retrieval-augmented generation, heterogeneous evidence
+  sources and vessel replay data to support evidence-based
+  maritime incident investigation and report generation.
+  The software was developed at Delft University of
+  Technology within the Catalyzer project "Bridging Law
+  and Engineering: Ontologies for Accountable and
+  Explainable Maritime AI Operations".
+
+keywords:
+  - Maritime autonomous surface ships
+  - Explainable artificial intelligence
+  - Maritime safety
+  - Accountability
+  - Large language models
+  - Retrieval-augmented generation
+  - Maritime incident investigation
+
+# license: Apache-2.0
